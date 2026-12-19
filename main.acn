@@ -1,5 +1,10 @@
-\glossaryentry{CO2?\glossentry{co2}|setentrycounter[]{page}"\glsnumberformat}{1}
+\glossaryentry{$"\text {CO}_2$?\glossentry{co2}|setentrycounter[]{page}"\glsnumberformat}{1}
 \glossaryentry{NOx?\glossentry{nox}|setentrycounter[]{page}"\glsnumberformat}{1}
+\glossaryentry{No?\glossentry{no}|setentrycounter[]{page}"\glsnumberformat}{1}
+\glossaryentry{$"\text {NO}_2$?\glossentry{no2}|setentrycounter[]{page}"\glsnumberformat}{1}
 \glossaryentry{BEBs?\glossentry{bebs}|setentrycounter[]{page}"\glsnumberformat}{1}
-\glossaryentry{CO2?\glossentry{co2}|setentrycounter[]{page}"\glsnumberformat}{1}
+\glossaryentry{$"\text {CO}_2$?\glossentry{co2}|setentrycounter[]{page}"\glsnumberformat}{1}
 \glossaryentry{BEBs?\glossentry{bebs}|setentrycounter[]{page}"\glsnumberformat}{2}
+\glossaryentry{BEBs?\glossentry{bebs}|setentrycounter[]{page}"\glsnumberformat}{3}
+\glossaryentry{TOU?\glossentry{tou}|setentrycounter[]{page}"\glsnumberformat}{3}
+\glossaryentry{MILP?\glossentry{milp}|setentrycounter[]{page}"\glsnumberformat}{3}

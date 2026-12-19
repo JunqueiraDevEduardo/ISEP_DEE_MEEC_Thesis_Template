@@ -23,4 +23,58 @@
 
 \noindent Beyond infrastructure siting, efficient charging planning and scheduling are equally critical.~Drawing upon recent advancements in mathematical programming, exact bi-level models can solve coupled charging and energy-management decisions to global optimality, outperforming nested heuristic approaches~\cite{NextPrimordial}.~Extending these exact integrated formulations to long-distance intercity networks remains an open challenge.
 
+
+
+\noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~[Primordial, Intermediate, NextPrimordial, Kunawong2025-8-Intercity, Shah2026-15-Intercity], a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
+
 \noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~\cite{Shah2026-15-Intercity,Intermediate,Primordial, NextPrimordial, Kunawong2025-8-Intercity}, a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 2
+\section{Problem Statement}
+\label{sec:Ch1.2}
+
+\noindent Given an existing intercity bus network defined by a set of scheduled routes, trip distances and travel times, together with vehicle battery characteristics and candidate charging technologies, the problem addressed in this dissertation is to determine: 
+\begin {itemize}
+\item (i) The optimal locations and infrastructure configurations (charger types and capacities) for charging stations across depots, terminals, and intermediate stops;
+\item (ii) Conflict-free vehicle charging schedules that guarantee energy and operational feasibility across all routes while minimising combined capital and operational costs.
+\end{itemize}
+
+\noindent Although recent optimisation literature has made substantial progress, a clear methodological gap remains when moving from urban transit to intercity operations.~Exact single-level and bi-level models derived from the \ac{bebs} charging station location problem accurately capture slow/fast charger siting, exclusive time-slot reservation, \ac{tou} electricity tariffs, demand charges, and operator–grid interactions~\cite{Primordial, Intermediate, NextPrimordial}.~However, these formulations assume short urban networks where vehicles typically recharge once after completing their daily service and remain at depot chargers.~At the same time, exact bi-level reformulations face severe scalability limits as fleet and site counts grow~\cite{NextPrimordial}.~Conversely, emerging studies dedicated to modelling multi-trip en-route charging across expansive networks either resolve siting and scheduling sequentially without endogenous tariff/grid coupling~\cite{Kunawong2025-8-Intercity} or rely on greedy heuristics without exact optimality guarantees or multi-speed slot coordination~\cite{Shah2026-15-Intercity}.~Consequently, no unified decision-support framework yet combines intercity en-route energy feasibility with integrated siting, conflict-free charging scheduling, and tariff/grid-aware cost minimisation.
+
+\noindent Addressing this gap contributes directly to both transportation optimisation and electrical power systems planning.~Methodologically, this work extends the exact \ac{milp} paradigm established for urban charging networks~\cite{Primordial, Intermediate, NextPrimordial} toward multi-stop intercity topologies.
+
+\subsection{High-Level System Architecture}
+
+\noindent Because the proposed solution is a computational planning tool rather than a physical hardware prototype, Figure~\ref{fig:system_architecture} organises the system across four high-level layers:
+
+\begin{enumerate}
+    \item \textbf{Input Data \& Preparation:} Translates real-world network, timetable, vehicle, and electricity tariff data into feasible driving ranges and allowable charging windows prior to optimisation.
+    \item \textbf{Charging Optimisation Model:} Formulates the core decision logic that coordinates station locations, charger power levels, and conflict-free bus charging times to minimise total cost.
+    \item \textbf{Computing Environment:} Couples computer hardware with an optimisation solver to process large intercity networks and compute reliable, minimum-cost plans.
+    \item \textbf{Practical Outputs \& Network Validation:} Converts the mathematical solution into clear infrastructure maps, daily charging schedules, and feasibility checks tested against a real intercity network.
+\end{enumerate}
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.7cm,
+        box/.style={draw, rounded corners=5pt, text width=10.8cm, minimum height=1.65cm, align=center, font=\small, fill=gray!6},
+        hw/.style={draw, dashed, rounded corners=5pt, text width=10.8cm, minimum height=1.45cm, align=center, font=\footnotesize, fill=blue!5},
+        arrow/.style={->, thick}
+    ]
+        \node[box] (L1) {\textbf{1. Input Data \& Preparation (Software)}\\Bus routes, timetables, distances, stop waiting times, battery limits, and electricity prices $\rightarrow$ checks feasible driving ranges};
+
+        \node[box, below=of L1] (L2) {\textbf{2. Charging Optimisation Model (Decision Software)}\\Decides where to install charging stations, charger power levels, and when each bus charges without queues or delays};
+
+        \node[hw, below=of L2] (HW) {\textbf{3. Computing Environment (Hardware \& Solver)}\\Computer / server hardware running optimisation software to compute the lowest-cost feasible solution};
+
+        \node[box, below=of HW] (L4) {\textbf{4. Practical Outputs \& Network Validation}\\Map of recommended stations, daily bus charging timetables, total cost summary, and non-viable routes};
+
+        \draw[arrow] (L1) -- (L2);
+        \draw[arrow] (L2) -- (HW);
+        \draw[arrow] (HW) -- (L4);
+    \end{tikzpicture}
+    \caption{High-level architecture and information flow of the proposed intercity charging planning system.}
+    \label{fig:system_architecture}
+\end{figure}
+
+\noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~\cite{Shah2026-15-Intercity,Intermediate,Primordial, NextPrimordial, Kunawong2025-8-Intercity}, a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
+
