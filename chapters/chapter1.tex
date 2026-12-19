@@ -7,25 +7,21 @@
 \section{Research Context \& Motivation}
 \label{sec:Ch1.1}
 
-\noindent Public transport is the backbone of accessible mobility.~It moves hundreds of millions of passengers every day, connects economics centres, reduces private car dependency, and shapes the spatial structure of regions.~Bus fleets a key pillar of public transport.~Diesel buses emit \ac{co2} within intercity environments but also \ac{nox} (both \ac{no} and \ac{no2}), which are directly linked to respiratory and cardiovascular disease in dense populations.~The transition from diesel to \ac{bebs} is the future for a structural decarbonisation and public sustainable transportation.
+\noindent Public transport is the backbone of accessible mobility.~It moves hundreds of millions of passengers every day, connects economic centres, reduces private car dependency, and shapes the spatial structure of regions.~Bus fleets are a key pillar of public transport.~Diesel buses emit \ac{co2} within intercity environments but also \ac{nox} (both \ac{no} and \ac{no2}), which are directly linked to respiratory and cardiovascular disease in dense populations.~The transition from diesel to \ac{bebs} is the future for structural decarbonisation and sustainable public transportation.
 
 % [ADDED — Quantified climate & EU/global policy context from 15.pdf, 5-Intermediate, and \cite{Primordial}]
-\noindent Globally, the transport sector accounts for 23\% of energy-related \ac{co2} emissions, with road transport responsible for 70\% of that share ~\cite{Shah2026-15-Intercity}, while in the European Union transport generates nearly 25\% of total greenhouse gas emissions~\cite{Intermediate}.~European legislation includes the European Green Deal aiming at climate neutrality by 2050, the Fit-for-55 package requiring a minimum of 55\% by 2030, and the signing of the Clean Bus Declaration Act, which is driving aggressive fleet electrification across 80+ European cities and organisations, targeting cities such as Athens and Paris to exclusively procure electric buses by 2025 and Oslo and Copenhagen: full electrification by 2030~\cite{Primordial,Intermediate}.
+\noindent Globally, the transport sector accounts for 23\% of energy-related \ac{co2} emissions, with road transport responsible for 70\% of that share ~\cite{Shah2026-15-Intercity}, while in the European Union transport generates nearly 25\% of total greenhouse gas emissions~\cite{Intermediate}.~European legislation includes the European Green Deal aiming at climate neutrality by 2050, the Fit-for-55 package requiring a minimum of 55\% by 2030, and the signing of the Clean Bus Declaration Act, which is driving aggressive fleet electrification across 80+ European cities and organisations, targeting cities such as Athens and Paris to exclusively procure electric buses by 2025 and Oslo and Copenhagen to achieve full electrification by 2030~\cite{Primordial,Intermediate}.
 
 \noindent The global and European policy landscape has accelerated this transition.~Many cities have already begun replacing diesel fleets.~However, the overwhelming majority of electrification research, deployment and infrastructure investment has concentrated on \textbf{urban} transit networks\cite{Primordial}.
 
 % [ADDED — Why the urban-only focus leaves a massive intercity/rural gap, from 15.pdf and 8.pdf]
 \noindent Yet non-urban bus services represent a substantial portion of public transport activity; for instance, rural and intercity routes account for approximately 64\% of total bus vehicle-kilometres and 70\% of the public bus fleet in major markets such as India, while experiencing comparatively limited \ac{bebs} adoption~\cite{Shah2026-15-Intercity}.
 
-\noindent Intercity transport networks are characterised by longer distances, higher average speeds and fewer but larger terminals.~This network cannot loop the route and charge many times, as an urban bus can.~The charging problem is therefore not a matter of plugging in overnight; it's a matter of deciding where along a network of terminals and intermediate stops charging infrastructure must be placed, how much power and energy storage capacity each site needs, and when each vehicle recharges within tight operation windows.~This dissertation addresses precisely this gap.
+\noindent Intercity transport networks are characterised by longer distances, higher average speeds and fewer but larger terminals.~This network cannot loop the route and charge many times, as an urban bus can.~The charging problem is therefore not a matter of plugging in overnight; it is a matter of deciding where along a network of terminals and intermediate stops charging infrastructure must be placed, how much power and energy storage capacity each site needs, and when each vehicle recharges within tight operation windows.~This dissertation addresses precisely this gap.
 
 \noindent  To facilitate this decarbonisation, the required charging infrastructure must be deployed.~One of the critical challenges in this context is the optimal placement of charging stations, which must account for the availability of various potential sites within the intercity landscape.~Space limitations and geographical factors may render bus depots unsuitable~\cite{Primordial}.
 
 \noindent Beyond infrastructure siting, efficient charging planning and scheduling are equally critical.~Drawing upon recent advancements in mathematical programming, exact bi-level models can solve coupled charging and energy-management decisions to global optimality, outperforming nested heuristic approaches~\cite{NextPrimordial}.~Extending these exact integrated formulations to long-distance intercity networks remains an open challenge.
-
-
-
-\noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~[Primordial, Intermediate, NextPrimordial, Kunawong2025-8-Intercity, Shah2026-15-Intercity], a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
 
 \noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~\cite{Shah2026-15-Intercity,Intermediate,Primordial, NextPrimordial, Kunawong2025-8-Intercity}, a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 2
@@ -42,16 +38,34 @@
 
 \noindent Addressing this gap contributes directly to both transportation optimisation and electrical power systems planning.~Methodologically, this work extends the exact \ac{milp} paradigm established for urban charging networks~\cite{Primordial, Intermediate, NextPrimordial} toward multi-stop intercity topologies.
 
+\subsection{\ac{pico} Framework and Search Formulation}
+
+\begin{itemize}
+    \item \textbf{Population (P):} Battery electric bus (\ac{bebs}) public transport fleets and networks, targeting intercity and regional transit routes characterised by long route distances, sparse terminals/stops, and strict operational timetables (while retaining transferable urban transit models where dedicated intercity studies are scarce).
+    \item \textbf{Intervention (I):} Mathematical optimisation models (\ac{milp}, bi-level, and hybrid algorithms) that jointly address charging infrastructure siting and sizing, conflict-free vehicle charging scheduling, and energy-grid or tariff-aware coordination (including slow/fast charger mixes, partial recharging, and site capacity limits).
+    \item \textbf{Comparison (C):} Conventional diesel bus operations and fragmented planning baselines – specifically depot-only overnight charging (inducing high empty deadheading), uncoupled sequential siting-then-scheduling methods, or heuristic strategies lacking exact slot-level and grid-tariff coordination.
+    \item \textbf{Outcome (O):} Minimum combined capital and operational costs (infrastructure investment, deadheading travel, and electricity expenses) alongside verified route-level battery feasibility, queue-free charging schedules, and computational tractability on real transit networks.
+\end{itemize}
+
+\noindent Grounded in these \ac{pico} elements, this dissertation addresses the following core research question:
+
+\begin{quote}
+\textit{How can charging station locations, charger power configurations, and conflict-free charging schedules be jointly optimised for battery electric bus fleets in intercity transport networks to minimise total infrastructure and operating costs while guaranteeing route-level energy feasibility and power-grid compliance?}
+\end{quote}
+
+\noindent Translating this \ac{pico} formulation into searchable keywords yielded three Boolean term blocks executed on the \textit{b-on} repository (filtered for peer-reviewed, open-access journal articles published in the last 10~years, 2016--2026):
+
+\begin{enumerate}
+    \item \textbf{Infrastructure Siting (\textit{Intervention / Outcome}):} \texttt{"charging station location" OR "charger location" OR "charging station siting" OR "charging station placement" OR "charging infrastructure planning"}
+    \item \textbf{Electric Bus Charging (\textit{Population / Intervention}):} \texttt{"electric bus charging" OR "electric buses charging" OR "bus charging scheduling" OR "bus charging planning" OR "charging scheduling" OR "charging strategy"}
+    \item \textbf{Optimisation Methodology (\textit{Intervention / Comparison}):} \texttt{"optimization" OR "optimisation" OR "mixed-integer programming" OR "mixed integer linear programming" OR "mixed-integer linear program" OR "mixed integer linear program" OR "mixed-integer program" OR "integer programming"}
+\end{enumerate}
+
+\noindent Combining these three blocks returned \textbf{792~peer-reviewed records}.~An additional explicit interurban filter (\textit{``Interurban Transport Networks''}) was tested and deliberately omitted because it restricted the corpus from 792 to 188~articles and excluded the foundational benchmark study by Gkiotsalitis et al.~(2025)~[Primordial], whose exact \ac{milp} siting and slot-scheduling formulation remains directly transferable to intercity routes.~(The subsequent \ac{prisma}~2020 screening and exclusion pipeline applied to these 792~records is detailed in Chapter~2.)
+
 \subsection{High-Level System Architecture}
 
 \noindent Because the proposed solution is a computational planning tool rather than a physical hardware prototype, Figure~\ref{fig:system_architecture} organises the system across four high-level layers:
-
-\begin{enumerate}
-    \item \textbf{Input Data \& Preparation:} Translates real-world network, timetable, vehicle, and electricity tariff data into feasible driving ranges and allowable charging windows prior to optimisation.
-    \item \textbf{Charging Optimisation Model:} Formulates the core decision logic that coordinates station locations, charger power levels, and conflict-free bus charging times to minimise total cost.
-    \item \textbf{Computing Environment:} Couples computer hardware with an optimisation solver to process large intercity networks and compute reliable, minimum-cost plans.
-    \item \textbf{Practical Outputs \& Network Validation:} Converts the mathematical solution into clear infrastructure maps, daily charging schedules, and feasibility checks tested against a real intercity network.
-\end{enumerate}
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
@@ -62,9 +76,9 @@
     ]
         \node[box] (L1) {\textbf{1. Input Data \& Preparation (Software)}\\Bus routes, timetables, distances, stop waiting times, battery limits, and electricity prices $\rightarrow$ checks feasible driving ranges};
 
-        \node[box, below=of L1] (L2) {\textbf{2. Charging Optimisation Model (Decision Software)}\\Decides where to install charging stations, charger power levels, and when each bus charges without queues or delays};
+        \node[box, below=of L1] (L2) {\textbf{2. Charging Optimisation Model (Decision Software)}\\ Decides where to install charging stations, charger power levels, and when each bus charges without queues or delays};
 
-        \node[hw, below=of L2] (HW) {\textbf{3. Computing Environment (Hardware \& Solver)}\\Computer / server hardware running optimisation software to compute the lowest-cost feasible solution};
+        \node[hw, below=of L2] (HW) {\textbf{3. Computing Environment (Hardware \& Solver)}\\ Computer/server hardware running optimisation software to compute the lowest-cost feasible solution};
 
         \node[box, below=of HW] (L4) {\textbf{4. Practical Outputs \& Network Validation}\\Map of recommended stations, daily bus charging timetables, total cost summary, and non-viable routes};
 
@@ -76,5 +90,96 @@
     \label{fig:system_architecture}
 \end{figure}
 
-\noindent Ultimately, electrifying intercity bus networks requires bridging transport operations and electrical power engineering.~Because existing studies still address urban siting, grid-aware optimisation, and long-haul intercity routing largely in isolation~\cite{Shah2026-15-Intercity,Intermediate,Primordial, NextPrimordial, Kunawong2025-8-Intercity}, a systematic synthesis of current formulations and a dedicated intercity planning framework are needed, motivating the objectives and methodology of this dissertation.
+\begin{enumerate}
+    \item \textbf{Input Data \& Preparation:} Translates real-world network, timetable, vehicle, and electricity tariff data into feasible driving ranges and allowable charging windows prior to optimisation.
+    \item \textbf{Charging Optimisation Model:} Formulates the core decision logic that coordinates station locations, charger power levels, and conflict-free bus charging times to minimise total cost.
+    \item \textbf{Computing Environment:} Couples computer hardware with an optimisation solver to process large intercity networks and compute reliable, minimum-cost plans.
+    \item \textbf{Practical Outputs \& Network Validation:} Converts the mathematical solution into clear infrastructure maps, daily charging schedules, and feasibility checks tested against a real intercity network.
+\end{enumerate}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 3
+\section{Overall Objective and Research Approach}
+\label{sec:Ch1.3}
+
+\noindent The main objective of this dissertation is to develop, implement, and validate an integrated mathematical optimisation model for planning charging infrastructure and vehicle charging schedules in intercity electric bus networks, minimising total capital and operating costs while guaranteeing energy and operational feasibility across all scheduled routes.~Specifically, this general goal breaks down into four targeted sub-objectives:
+
+\begin{itemize}
+    \item \textbf{Infrastructure Siting and Sizing:} Determine optimal charging station locations across depots, terminals, and intermediate  stops, along with suitable charger types and power capacities.
+    \item \textbf{Conflict-Free Charging Scheduling:} Allocate buses to available charging slots strictly within scheduled dwell and layover windows so that timetables are respected without queuing delays.
+    \item \textbf{Energy, Range, and Grid Feasibility:} Enforce continuous battery state-of-charge tracking across multi-trip intercity routes while accounting for energy consumption, electricity tariffs, and site or grid capacity constraints.
+    \item \textbf{Cost Minimisation and Real-World Validation:} Jointly minimise upfront infrastructure investment and operational costs (deadheading and charging energy), validating the model on a real intercity bus network.
+\end{itemize}
+\subsection{Tasks, Milestones, and Timeline}
+
+\noindent The dissertation work plan spans from official project attribution on 29/10/2026 (\textbf{M0}) to final submission on 15/06/2027 (\textbf{M2}), structured around an intermediate delivery milestone for the literature review and companion article on 15/01/2027 (\textbf{M1}).~Figure~\ref{fig:gantt_roadmap} outlines the seven scheduled work phases, their corresponding timeframes, and the three key project milestones.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=0.82cm, y=0.62cm, font=\scriptsize]
+        % Outer frame lines and vertical monthly grid (x=0 -> 1/10/26 ... x=9 -> 1/7/27)
+        \draw[gray!40] (0, 0.8) rectangle (9, 8.2);
+        \foreach \x/\d in {0/{1/10/26}, 1/{1/11/26}, 2/{1/12/26}, 3/{1/1/27}, 4/{1/2/27}, 5/{1/3/27}, 6/{1/4/27}, 7/{1/5/27}, 8/{1/6/27}, 9/{1/7/27}} {
+            \draw[gray!25] (\x, 0.8) -- (\x, 8.2);
+            \node[anchor=south west, rotate=35, font=\tiny] at (\x-0.12, 8.25) {\d};
+        }
+
+        % Row labels
+        \node[anchor=east] at (-0.15, 7.5) {\textbf{Phase 0:} Context \& Problem ID};
+        \node[anchor=east] at (-0.15, 6.5) {\textbf{Phase 1:} Search \& ASReview Setup};
+        \node[anchor=east] at (-0.15, 5.5) {\textbf{Phase 2:} Prelim. Screening (\textit{v1})};
+        \node[anchor=east] at (-0.15, 4.5) {\textbf{Phase 3:} Full-Text ASReview (\textit{v2})};
+        \node[anchor=east] at (-0.15, 3.5) {\textbf{Phase 4:} PRISMA, Lit. Review + Article};
+        \node[anchor=east] at (-0.15, 2.5) {\textbf{Phase 5:} Benchmarks \& Intercity Model};
+        \node[anchor=east] at (-0.15, 1.5) {\textbf{Phase 6:} Case Study \& Final Thesis};
+
+        % Completed phases (green)
+        \fill[green!55!black] (0.93, 7.25) rectangle (1.10, 7.75);
+        \fill[green!55!black] (1.10, 6.25) rectangle (2.00, 6.75);
+        \fill[green!55!black] (1.33, 5.25) rectangle (2.06, 5.75);
+        \fill[green!55!black] (2.00, 4.25) rectangle (2.50, 4.75);
+
+        % Active phase (orange)
+        \fill[orange!85!black] (2.50, 3.25) rectangle (3.50, 3.75);
+
+        % Planned phases (blue & red)
+        \fill[blue!70!black] (3.50, 2.25) rectangle (6.00, 2.75);
+        \fill[red!70!black]  (6.00, 1.25) rectangle (8.50, 1.75);
+
+        % Milestone markers (clean dashed lines + labels above bottom legend)
+        \draw[dashed, green!45!black] (0.93, 0.8) -- (0.93, 8.2);
+        \node[below, font=\tiny, green!45!black] at (0.93, 0.78) {\textbf{M0} (29/10/26)};
+
+        \draw[dashed, orange!85!black] (3.50, 0.8) -- (3.50, 8.2);
+        \node[below, font=\tiny, orange!85!black] at (3.50, 0.78) {\textbf{M1} (15/1/27)};
+
+        \draw[dashed, red!70!black] (8.50, 0.8) -- (8.50, 8.2);
+        \node[below, font=\tiny, red!70!black] at (8.50, 0.78) {\textbf{M2} (15/6/27)};
+
+        % 2x2 Legend cleanly separated below milestones
+        \fill[green!55!black] (0.2, -0.35) rectangle (0.55, -0.05);
+        \node[anchor=west] at (0.65, -0.20) {Completed};
+        \fill[orange!85!black] (4.3, -0.35) rectangle (4.65, -0.05);
+        \node[anchor=west] at (4.75, -0.20) {In Progress};
+
+        \fill[blue!70!black] (0.2, -0.95) rectangle (0.55, -0.65);
+        \node[anchor=west] at (0.65, -0.80) {Planned (Model)};
+        \fill[red!70!black]  (4.3, -0.95) rectangle (4.65, -0.65);
+        \node[anchor=west] at (4.75, -0.80) {Planned (Final)};
+    \end{tikzpicture}
+    \caption{Project schedule and milestone Gantt chart for \ac{deec} Project~41 (29/10/2026--15/06/2027).}
+    \label{fig:gantt_roadmap}
+\end{figure}\section{Dissertation Organisation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 4
+\label{sec:Ch1.4}
+
+\noindent The remainder of this dissertation is organised as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter~2} presents the \ac{prisma}-guided systematic literature review, classifying electric bus charging location, scheduling, and grid-coupled models into a structured taxonomy and synthesising the key research gaps.
+    \item \textbf{Chapter~3} formalises the proposed intercity charging infrastructure and scheduling optimisation model, detailing its assumptions, mathematical formulation, and solution approach.
+    \item \textbf{Chapter~4} describes the real-world intercity bus network case study, covering route and timetable inputs, vehicle and charger parameters, electricity tariffs, and experimental setup.
+    \item \textbf{Chapter~5} presents and discusses the numerical results, analysing optimal station layouts, charging schedules, cost trade-offs, and sensitivity findings.
+    \item \textbf{Chapter~6} summarises the main conclusions, evaluates the fulfilment of the research objectives, discusses limitations, and outlines future work.
+\end{itemize}
+
+\noindent Finally, \textbf{Appendix~A} documents the supervised use of generative artificial intelligence tools throughout this work.

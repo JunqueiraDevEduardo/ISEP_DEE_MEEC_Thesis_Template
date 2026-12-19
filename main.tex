@@ -29,7 +29,7 @@ english,		% Select document language, options: portuguese, english
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%% DISSERTATION INFORMATION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\thesistitle{Infrastructure Siting and Charging Planning for Electric Buses in Interurban Transport Networks} % Your dissertation title
+\thesistitle{Infrastructure Siting and Charging Planning for Electric Buses in Intercity Transport Networks} % Your dissertation title
 
 \subdate{2026-12-19} 				% Uncomment for static submission date (ISO format: YYYY-MM-DD)
 									% Compilation date is used otherwise
@@ -41,7 +41,7 @@ english,		% Select document language, options: portuguese, english
 	{Alzira Maria Teixeira da Mota}
 	{atm@isep.ipp.pt}		
 \cosupervisor						% Your co-supervisor's name and email
-	{Luis Augusto Correia Roque}			% Comment these lines if not needed
+	{Luís Augusto Correia Roque}			% Comment these lines if not needed
 	{lar@isep.ipp.pt}	
 %\company{Instituto Superior de Engenharia do Porto}			% The company name where you developed your work, comment this line if not needed
 %\cpsupervisor						% Your Company supervisor's name and email
@@ -54,28 +54,17 @@ english,		% Select document language, options: portuguese, english
 \committeemembertwo{Nome do vogal, DEE/ISEP}		% Thesis examination committee member 2: name and affiliation
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% AI USAGE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\AIusage{yes}
 
-% State whether generative AI tools were used. Mandatory: use exactly yes or no
-\AIusage{yes}		
+\AItools{Google Antigravity (Gemini)}
 
-% The following fields are mandatory only when AIusage=yes 
+\AIaids{brainstorming, literature-search, translation, summarization, text-generation, text-review, code-generation, visualization}
 
-% List all AI tools used (comma separated list).
-% (Examples:)
-\AItools{Microsoft Copilot}		
-
-% Select the categories of AI assistance (comma separated list). Available values: brainstorming, literature-search, 
-% translation, summarization, text-generation, text-review, code-generation, visualization, data-analysis, other.
-% (Examples:)
-\AIaids{brainstorming, literature-search, translation, summarization}
-
-% Describe how each AI tool was used, declaring where in the 
-% dissertation it was used and for what purpose.
-% (Examples:)
 \begin{AItoolsdescription}
-...
-\end{AItoolsdescription}
-						
+During the preparation of this dissertation, \textbf{Google Antigravity (Gemini)} was used under continuous human supervision by the author as a methodological, analytical, and editing assistant.
+
+In \textbf{Chapter~1} (Sections~\ref{sec:Ch1.1}--\ref{sec:Ch1.4}) and the Abstract, it supported problem structuring (\ac{pico} formulation), bilingual translation between European Portuguese and British English, draft structuring, language revision, and the generation of the \LaTeX/TikZ diagrams presented in Figures~\ref{fig:system_architecture} and~\ref{fig:gantt_roadmap}.	
+\end{AItoolsdescription}					
 %%%%%%%%%%%%%%%%%%%%%%%%%% USER DEFINED FRONTMATTER %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Consider the following files in the 'front' folder of the template dirtree:
 \makeglossaries						
