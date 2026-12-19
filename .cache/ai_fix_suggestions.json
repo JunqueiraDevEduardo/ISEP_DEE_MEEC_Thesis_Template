@@ -1,0 +1,1 @@
+{"6b584b1c543c18654eb9dfaf8ba8f5b9db32eb21": {"status": "ready", "explanation": "The line after \\printbibreferences contains nothing but tab characters, which LaTeX reads as the start of an alignment row and then trips over the misplaced alignment tab, so those stray tabs should be deleted.", "quick_fix": null}}
