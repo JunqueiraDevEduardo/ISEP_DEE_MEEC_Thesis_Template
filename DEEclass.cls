@@ -205,7 +205,7 @@
 %\RequirePackage[autostyle=true]{csquotes} 	% For language-dependent quotes
 \RequirePackage[style=english]{csquotes}
 
-\RequirePackage[style=numeric,backend=biber,backref=true,maxbibnames=99,sorting=none]{biblatex} % citation style = numeric, order of citation
+\RequirePackage[style=numeric-comp,backend=biber,backref=true,maxbibnames=99,sorting=none]{biblatex} % citation style = numeric, order of citation
 %\RequirePackage[style=authoryear-comp,backend=biber,backref=true,maxbibnames=99]{biblatex} % authoryear-comp citation style (authoryear citations, ordered alphabetically)
 %\setlength{\bibitemsep}{0.4\baselineskip} % references entries vertical gap
 
