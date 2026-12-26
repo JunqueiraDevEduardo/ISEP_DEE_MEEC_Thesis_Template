@@ -43,7 +43,91 @@
 \subsection{Screening and Study Selection (\ac{prisma}~2020)}
 \label{sec:Ch2.1.3}
 
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\footnotesize,
+        header/.style={draw=none, fill=orange!65!yellow!75, rounded corners=4pt, minimum width=13.4cm, minimum height=0.72cm, align=center, font=\bfseries\small},
+        phase/.style={draw=none, fill=blue!30!cyan!28, rounded corners=4pt, minimum height=0.65cm, align=center, font=\bfseries\footnotesize, rotate=90},
+        box/.style={draw=black!80, semithick, fill=white, text width=5.4cm, minimum height=1.15cm, align=center, inner sep=6pt},
+        exbox/.style={draw=black!80, semithick, fill=white, text width=6.1cm, minimum height=1.15cm, align=left, inner sep=6pt},
+        arr/.style={-{Stealth[length=2.3mm, width=1.8mm]}, semithick, draw=black!85}
+    ]
+        % Top banner
+        \node[header] (top) at (3.75, 0) {Identification of studies via databases and registers};
 
+        % Identification row
+        \node[box, align=left] (id_rec) at (0, -1.75) {
+            \textbf{Records identified from:}\\
+            Databases (\textit{b-on}, 2016--2026): \mbox{$n = 792$}\\
+            Registers: \mbox{$n = 0$}
+        };
+        \node[exbox] (id_rem) at (7.15, -1.75) {
+            \textbf{Records removed \textit{before screening}:}\\
+            Duplicate records removed \mbox{($n = \mathbf{XX}$)}\\
+            Ineligible by automation tools \mbox{($n = \mathbf{XX}$)}\\
+            Removed for other reasons \mbox{($n = \mathbf{XX}$)}
+        };
+
+        % Screening rows
+        \node[box] (scr_rec) at (0, -4.15) {
+            \textbf{Records screened}\\
+            (Title and abstract)\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+        \node[exbox] (scr_exc) at (7.15, -4.15) {
+            \textbf{Records excluded}\\
+            (Title and abstract screening)\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+
+        \node[box] (ret_sought) at (0, -6.25) {
+            \textbf{Reports sought for retrieval}\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+        \node[exbox] (ret_not) at (7.15, -6.25) {
+            \textbf{Reports not retrieved}\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+
+        \node[box] (elig_ass) at (0, -8.75) {
+            \textbf{Reports assessed for eligibility}\\
+            (Full-text screening)\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+        \node[exbox] (elig_exc) at (7.15, -8.75) {
+            \textbf{Reports excluded \mbox{($n = \mathbf{XX}$)}:}\\
+            Reason 1: Wrong scope / non-electric bus \mbox{($n = \mathbf{XX}$)}\\
+            Reason 2: No mathematical optimisation \mbox{($n = \mathbf{XX}$)}\\
+            Reason 3: No location/sizing or scheduling \mbox{($n = \mathbf{XX}$)}
+        };
+
+        % Included row
+        \node[box] (inc) at (0, -11.35) {
+            \textbf{Studies included in review}\\
+            \mbox{($n = \mathbf{XX}$)}
+        };
+
+        % Left vertical phase bars
+        \node[phase, minimum width=2.0cm] (ph_id)  at (-3.5, -1.75) {Identification};
+        \node[phase, minimum width=6.3cm] (ph_scr) at (-3.5, -6.45) {Screening};
+        \node[phase, minimum width=1.4cm] (ph_inc) at (-3.5, -11.35) {Included};
+
+        % Arrows
+        \draw[arr] (id_rec.east) -- (id_rem.west);
+        \draw[arr] (id_rec.south) -- (scr_rec.north);
+        \draw[arr] (scr_rec.east) -- (scr_exc.west);
+        \draw[arr] (scr_rec.south) -- (ret_sought.north);
+        \draw[arr] (ret_sought.east) -- (ret_not.west);
+        \draw[arr] (ret_sought.south) -- (elig_ass.north);
+        \draw[arr] (elig_ass.east) -- (elig_exc.west);
+        \draw[arr] (elig_ass.south) -- (inc.north);
+    \end{tikzpicture}%
+    }
+    \caption{PRISMA 2020 flow diagram of the systematic literature review selection process.}
+    \label{fig:prisma_2020}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 2
 \section{Analysis of Existing Models and Methods}
