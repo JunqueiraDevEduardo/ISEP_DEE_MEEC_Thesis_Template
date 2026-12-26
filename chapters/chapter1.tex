@@ -44,66 +44,6 @@ Public transport is the basis of accessible mobility.~It carries hundreds of mil
 
 
 
-\subsection{\ac{pico} and Search Formulation}
-
-\begin{itemize}
-    \item \textbf{Population (P):} \ac{bebs} public transport fleets and networks, targeting intercity and regional transit routes characterised by long route distances, sparse terminals/stops, and strict operational timetables (while retaining transferable urban transit models where dedicated intercity studies are scarce).
-    \item \textbf{Intervention (I):} Mathematical optimisation models (\ac{milp}, bi-level, and hybrid algorithms) that jointly address charging infrastructure location and sizing, non-overlapping vehicle charging scheduling, and energy-grid or tariff-aware coordination (including slow/fast charger mixes, partial recharging, and site capacity limits).
-    \item \textbf{Comparison (C):} Conventional diesel bus operations and fragmented planning baselines such as depot-only overnight charging (inducing high empty deadheading), uncoupled sequential location, or heuristic strategies lacking exact slot-level and grid-tariff coordination.
-    \item \textbf{Outcome (O):} Minimum combined capital and operational costs (infrastructure investment, deadheading travel, and electricity expenses) alongside verified route-level battery feasibility, queue-free charging schedules, and computational tractability on real transit networks.
-\end{itemize}
-
-\noindent Grounded in these \ac{pico} elements, this dissertation addresses the following core research question:
-
-\begin{quote}
-\textit{How can charging station locations, charger power configurations, and non-overlapping vehicle charging schedules be jointly optimised for battery electric bus fleets in intercity transport networks to minimise total infrastructure and operating costs while guaranteeing route-level energy feasibility and power-grid compliance?}
-\end{quote}
-
-\noindent Translating this \ac{pico} formulation into searchable keywords yielded three Boolean term blocks executed on the \textit{b-on} repository (filtered for peer-reviewed, open-access journal articles published in the last 10~years, 2016 to 2026):
-
-\begin{enumerate}
-    \item \textbf{Infrastructure Location for Electric Buses (\textit{Intervention / Outcome}):} Any field contains~\texttt{"charging station location" OR "charger location" OR "charging station siting" OR "charging station placement" OR "charging infrastructure planning"}
-    \item \textbf{ Charging Planning for Electric Buses (\textit{Population / Intervention}):} AND Any field contains~\texttt{"electric bus charging" OR "electric buses charging" OR "bus charging scheduling" OR "bus charging planning" OR "charging scheduling" OR "charging strategy"}
-    \item \textbf{ Optimisation Methodology (\textit{Intervention / Comparison}):} AND Any field contains~\texttt{"optimization" OR "optimisation" OR "mixed-integer programming" OR "mixed integer linear programming" OR "mixed-integer linear program" OR "mixed integer linear program" OR "mixed-integer program" OR "integer programming"}
-\end{enumerate}
-
-\noindent Combining these three blocks returned \textbf{792~peer-reviewed records}.~An additional explicit interurban filter (\textit{``Interurban Transport Networks''}) was tested and deliberately omitted because it restricted the corpus from 792 to 188~articles and excluded the foundational benchmark study by Gkiotsalitis et al.~(2025)~\cite{Primordial}, whose exact \ac{milp} location and slot-scheduling formulation remains directly transferable to intercity routes.~(The subsequent \ac{prisma}~2020 screening and exclusion pipeline applied to these 792~records is detailed in Chapter~2.)
-
-\subsection{High-Level System Architecture}
-
-\noindent Because the proposed solution is a computational planning tool rather than a physical hardware prototype, Figure~\ref{fig:system_architecture} organises the system across four high-level layers:
-\begin{figure}[htbp]
-    \centering
-    \begin{tikzpicture}[
-        node distance=0.7cm,
-        box/.style={draw, rounded corners=5pt, text width=10.8cm, minimum height=1.65cm, align=center, font=\small, fill=gray!6},
-        hw/.style={draw, dashed, rounded corners=5pt, text width=10.8cm, minimum height=1.45cm, align=center, font=\footnotesize, fill=blue!5},
-        arrow/.style={->, thick}
-    ]
-        \node[box] (L1) {\textbf{1. Input Data \& Preparation (Software)}\\Bus routes, timetables, distances, stop waiting times, battery limits, and electricity prices $\rightarrow$ checks feasible driving ranges};
-
-        \node[box, below=of L1] (L2) {\textbf{2. Charging Optimisation Model (Decision Software)}\\ Decides where to install charging stations, charger power levels, and when each bus charges without queues or delays};
-
-        \node[hw, below=of L2] (HW) {\textbf{3. Computing Environment (Hardware \& Solver)}\\ Computer/server hardware running optimisation software to compute the lowest-cost feasible solution};
-
-        \node[box, below=of HW] (L4) {\textbf{4. Practical Outputs \& Network Validation (Outcomes)}\\Map of recommended stations, daily bus charging timetables, total cost summary, and non-viable routes};
-
-        \draw[arrow] (L1) -- (L2);
-        \draw[arrow] (L2) -- (HW);
-        \draw[arrow] (HW) -- (L4);
-    \end{tikzpicture}
-    \caption{High-level architecture and information flow of the proposed intercity charging planning system.}
-    \label{fig:system_architecture}
-\end{figure}
-
-
-\begin{enumerate}
-    \item \textbf{Input Data \& Preparation:} Translates real-world network, timetable, vehicle, and electricity tariff data into feasible driving ranges and allowable charging windows prior to optimisation.
-    \item \textbf{Charging Optimisation Model:} Formulates the core decision logic that coordinates station locations, charger power levels, and non-overlapping bus charging times to minimise total cost.
-    \item \textbf{Computing Environment:} Couples computer hardware with an optimisation solver to process large intercity networks and compute reliable, minimum-cost plans.
-    \item \textbf{Practical Outputs \& Network Validation:} Converts the mathematical solution into clear infrastructure maps, daily charging schedules, and feasibility checks tested against a real intercity network.
-\end{enumerate}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 3
 \section{Research Question and Objectives}
