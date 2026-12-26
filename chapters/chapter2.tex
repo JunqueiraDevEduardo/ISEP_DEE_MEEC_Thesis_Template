@@ -1,0 +1,63 @@
+% Chapter 2
+
+\chapter{Literature Review}
+\label{Chapter2}
+
+\noindent This chapter presents the state of the art based on a systematic literature review conducted in accordance with the \ac{prisma}~2020 guidelines.~Section~\ref{sec:Ch2.1} details the systematic review methodology, including the \ac{pico} framework, search strategy, and screening protocol.~Section~\ref{sec:Ch2.2} analyses the existing optimisation models and methods identified in the literature and synthesises the main research gaps that motivate this dissertation.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 1
+\section{Systematic Literature Review Methodology}
+\label{sec:Ch2.1}
+
+\subsection{\ac{pico} Framework and Review Question}
+\label{sec:Ch2.1.1}
+
+\noindent To structure the search and ensure transparent study selection, the scope of the review was defined using the \ac{pico} framework:
+
+\begin{itemize}
+    \item \textbf{Population (P):} \ac{bebs} public transport fleets and networks, targeting intercity and regional transit routes characterised by long route distances, sparse terminals/stops, and strict operational timetables (while retaining transferable urban transit models where dedicated intercity studies are scarce).
+    \item \textbf{Intervention (I):} Mathematical optimisation models (\ac{milp}, bi-level, and hybrid algorithms) that jointly address charging infrastructure location and sizing, non-overlapping vehicle charging scheduling, and energy-grid or tariff-aware coordination (including slow/fast charger mixes, partial recharging, and site capacity limits).
+    \item \textbf{Comparison (C):} Conventional diesel bus operations and fragmented planning baselines such as depot-only overnight charging (inducing high empty deadheading), uncoupled sequential location, or heuristic strategies lacking exact slot-level and grid-tariff coordination.
+    \item \textbf{Outcome (O):} Minimum combined capital and operational costs (infrastructure investment, deadheading travel, and electricity expenses) alongside verified route-level battery feasibility, queue-free charging schedules, and computational tractability on real transit networks.
+\end{itemize}
+
+\noindent Grounded in these \ac{pico} elements, the systematic literature review is guided by the following review question:
+
+\begin{quote}
+\textit{How can charging station locations, charger power configurations, and non-overlapping vehicle charging schedules be jointly optimised for battery electric bus fleets in intercity transport networks to minimise total infrastructure and operating costs while guaranteeing route-level energy feasibility and power-grid compliance?}
+\end{quote}
+
+\subsection{Search Strategy and Query Formulation}
+\label{sec:Ch2.1.2}
+
+\noindent Translating this \ac{pico} formulation into searchable keywords yielded three Boolean term blocks executed on the \textit{b-on} repository, filtered for peer-reviewed, open-access journal articles published over the last 10~years (2016 to 2026):
+
+\begin{enumerate}
+    \item \textbf{Infrastructure Location for Electric Buses (\textit{Intervention / Outcome}):} Any field contains~\texttt{"charging station location" OR "charger location" OR "charging station siting" OR "charging station placement" OR "charging infrastructure planning"}
+    \item \textbf{Charging Planning for Electric Buses (\textit{Population / Intervention}):} AND Any field contains~\texttt{"electric bus charging" OR "electric buses charging" OR "bus charging scheduling" OR "bus charging planning" OR "charging scheduling" OR "charging strategy"}
+    \item \textbf{Optimisation Methodology (\textit{Intervention / Comparison}):} AND Any field contains~\texttt{"optimization" OR "optimisation" OR "mixed-integer programming" OR "mixed integer linear programming" OR "mixed-integer linear program" OR "mixed integer linear program" OR "mixed-integer program" OR "integer programming"}
+\end{enumerate}
+
+\noindent Combining these three blocks returned \textbf{792~peer-reviewed records}.~An additional explicit interurban filter (\textit{``Interurban Transport Networks''}) was tested and deliberately omitted because it restricted the corpus from 792 to 188~articles and excluded the foundational benchmark study by Gkiotsalitis et al.~(2025)~\cite{Primordial}, whose exact \ac{milp} location and slot-scheduling formulation remains directly transferable to intercity routes.~The subsequent \ac{prisma}~2020 screening and exclusion pipeline applied to these 792~records is detailed in Section~\ref{sec:Ch2.1.3}.
+
+\subsection{Screening and Study Selection (\ac{prisma}~2020)}
+\label{sec:Ch2.1.3}
+
+% [Inserir aqui os critérios de inclusão/exclusão e o diagrama de fluxo PRISMA 2020 dos 792 registos até aos artigos finais selecionados.]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 2
+\section{Analysis of Existing Models and Methods}
+\label{sec:Ch2.2}
+
+% [Inserir aqui a análise temática e tabela comparativa dos estudos selecionados: modelos single-level/bi-level urbanos vs. estudos interurbanos, heterogeneidade da frota, tarifas TOU, restrições de rede e escalabilidade.]
+
+\subsection{Research Gaps}
+\label{sec:Ch2.2.1}
+
+\noindent Although recent optimisation literature has made substantial progress, a clear methodological gap remains when moving from urban transit to intercity operations.~Exact single-level and bi-level models derived from the \ac{bebs} charging station location problem accurately capture slow/fast charger location and sizing, exclusive time-slot reservation, \ac{tou} electricity tariffs, demand charges, and operator--grid interactions~\cite{Primordial, Intermediate, NextPrimordial}.~However, these formulations assume short urban networks where vehicles typically recharge once after completing their daily service and remain at depot chargers.~At the same time, exact bi-level reformulations face severe scalability limits as fleet and site counts grow~\cite{NextPrimordial}.~By contrast, studies modelling multi-trip en-route charging across large networks either solve location and scheduling sequentially without endogenous tariff and grid coupling~\cite{Kunawong2025-8-Intercity} or rely on greedy heuristics without exact optimality guarantees or multi-speed slot coordination~\cite{Shah2026-15-Intercity}.~As a result, existing studies do not yet combine intercity en-route energy feasibility for heterogeneous fleets with integrated charging station location and sizing, non-overlapping vehicle charging scheduling, and tariff/grid-aware cost minimisation.~Extending exact integrated formulations to long-distance intercity networks therefore remains an open research challenge.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SECTION 3
+\section{Summary}
+\label{sec:Ch2.3}
+
+% [Resumo curto de 1 parágrafo a fechar o Capítulo 2 e a fazer a ponte para o Capítulo 3 (Problem Characterisation).]
