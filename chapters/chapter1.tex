@@ -24,7 +24,7 @@ Public transport is the basis of accessible mobility.~It carries hundreds of mil
 
 \noindent  To facilitate this decarbonisation, the required charging infrastructure must be deployed.~One of the critical challenges in this context is the optimal placement of charging stations, which must account for the availability of various potential sites within the intercity network.~Space limitations and geographical factors may render bus depots unsuitable~\cite{Primordial}.
 
-\noindent Locating stations alone is not enough; charging sessions also need to be planned and scheduled properly.~Recent mathematical programming studies show that exact bi-level models can solve coupled charging and energy-management decisions to global optimality, outperforming nested heuristic approaches~\cite{NextPrimordial}.~However, the applicability of these integrated optimisation approaches to long-distance intercity bus networks metrics further investigation, given their specific operational and energy requirements..
+\noindent Locating stations alone is not enough; charging sessions also need to be planned and scheduled properly.~Recent mathematical programming studies show that exact bi-level models can solve coupled charging and energy-management decisions to global optimality, outperforming nested heuristic approaches~\cite{NextPrimordial}.~However, the applicability of these integrated optimization approaches to long-distance intercity bus networks metrics further investigation, given their specific operational and energy requirements..
 
 \noindent In practice, the electrification of intercity bus networks requires the integration of transport operations and electrical engineering considerations.~The deployment of charging infrastructure must account for existing routes and timetables, as well as the different energy requirements, battery capacities, and charging characteristics of a heterogeneous bus fleet.~These challenges motivate the present dissertation, which aims to support a Portuguese private passenger transport operator in planning the electrification of its intercity bus fleet, with particular emphasis on charging infrastructure location and vehicle charging scheduling.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -54,17 +54,17 @@ Public transport is the basis of accessible mobility.~It carries hundreds of mil
     \textit{How can the location and sizing of charging stations, together with the charging scheduling of a heterogeneous fleet of electric buses, be optimised so as to ensure the energy and operational feasibility of existing intercity transport services?}
 \end{quote}
 
-\noindent The general objective of this dissertation is to develop and validate a decision support tool for bus fleet electrification planning in intercity road passenger transport.~The tool will integrate a mathematical optimisation model to determine the location and sizing of charging stations and the scheduling of vehicle charging activities, taking into account existing infrastructure, the technical characteristics of the fleet, and the energy and operational constraints of the transport services.
+\noindent The general objective of this dissertation is to develop and validate a decision support tool for bus fleet electrification planning in intercity road passenger transport.~The tool will integrate a mathematical optimization model to determine the location and sizing of charging stations and the scheduling of vehicle charging activities, taking into account existing infrastructure, the technical characteristics of the fleet, and the energy and operational constraints of the transport services.
 
 \subsubsection*{Specific Objectives}
 
 \noindent To achieve this general objective, the following specific objectives have been defined:
 
 \begin{enumerate}
-    \item Critically review the existing optimisation models and methods in the literature for the location and sizing of charging stations and the charging scheduling of electric buses.
+    \item Critically review the existing optimization models and methods in the literature for the location and sizing of charging stations and the charging scheduling of electric buses.
     \item Characterise the problem by identifying the technical, energy and operational requirements, the existing charging infrastructure, and the potential locations for installing new stations.
-    \item Develop, implement and validate a mathematical optimisation model that integrates charging station location and sizing decisions with vehicle charging scheduling.
-    \item Develop a decision support tool that integrates the optimisation model and enables the configuration and analysis of different fleet electrification scenarios.
+    \item Develop, implement and validate a mathematical optimization model that integrates charging station location and sizing decisions with vehicle charging scheduling.
+    \item Develop a decision support tool that integrates the optimization model and enables the configuration and analysis of different fleet electrification scenarios.
     \item Apply and validate the decision support tool through a real-world case study, considering one or two intercity transport lines from the company's network.
     \item Evaluate the solutions obtained across different scenarios, considering the energy and operational feasibility of the transport services and, where necessary, the possibility of adjusting existing timetables.
 \end{enumerate}
@@ -73,17 +73,17 @@ Public transport is the basis of accessible mobility.~It carries hundreds of mil
 \section{Research Methodology}
 \label{sec:Ch1.4}
 
-\noindent This dissertation adopts an applied research methodology, predominantly quantitative in nature, grounded in mathematical modelling, optimisation and computational development, and complemented by its application to a real-world case study.
+\noindent This dissertation adopts an applied research methodology, predominantly quantitative in nature, grounded in mathematical modelling, optimization and computational development, and complemented by its application to a real-world case study.
 
-The research begins with a systematic literature review aimed at identifying and critically analysing existing models and methods for the location and sizing of charging stations and the charging scheduling of electric buses.~This analysis will support the definition of the optimisation approach to be developed.
+The research begins with a systematic literature review aimed at identifying and critically analysing existing models and methods for the location and sizing of charging stations and the charging scheduling of electric buses.~This analysis will support the definition of the optimization approach to be developed.
 
-The characterisation of the problem will be carried out in collaboration with the partner company, through the collection and analysis of data regarding the transport network, service timetables, vehicle assignments, the technical characteristics of the electric bus fleet and the existing charging infrastructure.~Potential locations for installing new charging stations, the optimisation criteria and the functional requirements of the decision support tool will also be identified.
+The characterisation of the problem will be carried out in collaboration with the partner company, through the collection and analysis of data regarding the transport network, service timetables, vehicle assignments, the technical characteristics of the electric bus fleet and the existing charging infrastructure.~Potential locations for installing new charging stations, the optimization criteria and the functional requirements of the decision support tool will also be identified.
 
-Based on the collected data and the insights from the literature review, a mathematical optimisation model will be developed to encompass decisions regarding the location and sizing of charging stations and the scheduling of vehicle charging activities.~The model will capture the main technical, energy and operational constraints of the problem.
+Based on the collected data and the insights from the literature review, a mathematical optimization model will be developed to encompass decisions regarding the location and sizing of charging stations and the scheduling of vehicle charging activities.~The model will capture the main technical, energy and operational constraints of the problem.
 
 The model will be computationally implemented and subjected to a set of tests aimed at verifying the correctness of the mathematical formulation, as well as evaluating its ability to represent the real-world problem and its computational performance.
 
-Subsequently, the model will be integrated into a decision support tool that enables the configuration of different scenarios, the execution of the optimisation process and the analysis of the resulting solutions.
+Subsequently, the model will be integrated into a decision support tool that enables the configuration of different scenarios, the execution of the optimization process and the analysis of the resulting solutions.
 
 The proposed approach will be validated through a case study considering one or two intercity transport lines from the company's network.~Different scenarios will be analysed to evaluate the impact of varying key problem parameters on the obtained solutions, namely on the location and sizing of charging stations and on the energy and operational feasibility of the transport services.
 
@@ -161,10 +161,10 @@ Finally, the results, strengths and limitations of the developed approach will b
 \noindent The remainder of this dissertation is organised as follows:
 
 \begin{itemize}
-    \item \textbf{Chapter~2} presents a systematic literature review of optimisation models and methods for charging station location and sizing and electric bus charging scheduling, critically analysing existing approaches and identifying the main research gaps.
+    \item \textbf{Chapter~2} presents a systematic literature review of optimization models and methods for charging station location and sizing and electric bus charging scheduling, critically analysing existing approaches and identifying the main research gaps.
     \item \textbf{Chapter~3} provides a detailed characterisation of the problem in collaboration with the partner company, describing the existing intercity transport network, timetables, heterogeneous fleet specifications, charging infrastructure and potential station locations.
-    \item \textbf{Chapter~4} presents the formulation and computational implementation of the integrated mathematical optimisation model for charging station location and sizing and vehicle charging scheduling, detailing its decision variables, objective function, and technical, energy and operational constraints.
-    \item \textbf{Chapter~5} describes the architecture, functional requirements and development of the decision support tool that integrates the optimisation model, enabling the configuration of different fleet electrification scenarios and the analysis of results.
+    \item \textbf{Chapter~4} presents the formulation and computational implementation of the integrated mathematical optimization model for charging station location and sizing and vehicle charging scheduling, detailing its decision variables, objective function, and technical, energy and operational constraints.
+    \item \textbf{Chapter~5} describes the architecture, functional requirements and development of the decision support tool that integrates the optimization model, enabling the configuration of different fleet electrification scenarios and the analysis of results.
     \item \textbf{Chapter~6} reports and discusses the computational results obtained from the real-world case study across one or two intercity lines, evaluating the impact of varying key parameters on charging infrastructure decisions, energy and operational feasibility, and potential timetable adjustments.
     \item \textbf{Chapter~7} summarises the main conclusions of this dissertation, discusses the strengths, limitations and broader applicability of the developed approach to other lines of the company's network, and outlines directions for future work.
 \end{itemize}
